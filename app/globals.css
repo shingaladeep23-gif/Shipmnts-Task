@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* neutral page so the 390px frame reads as a phone */
+  background: #d6d8d4;
+  color: #111b21;
+  font-family: Roboto, "Helvetica Neue", -apple-system, "Segoe UI", Arial,
+    sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* WhatsApp chat wallpaper: doodle tile over #ECE5DD */
+.wa-doodle {
+  background-color: #ece5dd;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23d8cfc4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 46c-7-6-16-11-16-19a8 8 0 0116-4 8 8 0 0116 4c0 8-9 13-16 19z'/%3E%3Cpath d='M96 22h38a7 7 0 017 7v16a7 7 0 01-7 7h-22l-11 9v-9h-5a7 7 0 01-7-7V29a7 7 0 017-7z'/%3E%3Cpath d='M228 20l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z'/%3E%3Cpath d='M186 60a12 12 0 11-24 0 12 12 0 0124 0zM174 52v8l5 4'/%3E%3Cpath d='M18 108h30v20a10 10 0 01-10 10H28a10 10 0 01-10-10zM48 114h5a7 7 0 010 14h-5M26 98c0-4 4-5 4-9M37 98c0-4 4-5 4-9'/%3E%3Cpath d='M100 110h9l4-6h15l4 6h9a6 6 0 016 6v19a6 6 0 01-6 6h-41a6 6 0 01-6-6v-19a6 6 0 016-6z'/%3E%3Cpath d='M131 126a10 10 0 11-20 0 10 10 0 0120 0z'/%3E%3Cpath d='M218 143a7 7 0 107 7v-31l17-5v25'/%3E%3Cpath d='M235 139a7 7 0 107 7'/%3E%3Cpath d='M12 214a26 26 0 0152 0zM38 214v25a8 8 0 01-16 0'/%3E%3Cpath d='M100 210l48-19-17 46-9-16-14 12 1-16z'/%3E%3Cpath d='M200 210h40v30h-40zM196 200h48v11h-48zM220 200v40'/%3E%3Cpath d='M220 200c-9-13-21-6-15 0M220 200c9-13 21-6 15 0'/%3E%3Cpath d='M64 160l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Cpath d='M158 196a9 9 0 0118 0c0 6-9 9-9 15M167 222v2'/%3E%3Cpath d='M262 96c0 8-9 15-9 15s-9-7-9-15a9 9 0 0118 0z'/%3E%3Cpath d='M270 176h18v22h-18zM274 176v-6a5 5 0 0110 0v6'/%3E%3Cpath d='M40 268h26M46 262v12M58 262v12M84 262a10 10 0 1120 0 10 10 0 01-20 0z'/%3E%3Cpath d='M148 258h22a5 5 0 015 5v14a5 5 0 01-5 5h-22a5 5 0 01-5-5v-14a5 5 0 015-5zM143 266h32'/%3E%3Cpath d='M212 266a12 12 0 1124 0 12 12 0 01-24 0zM219 264v1M229 264v1M219 271c3 3 7 3 10 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* bottom sheet slide-up (the one animation the brief allows) */
+@keyframes wa-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.wa-sheet {
+  animation: wa-sheet-up 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* hide scrollbars inside the phone frame */
+.wa-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.wa-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* horizontal carousel */
+.wa-snap {
+  scroll-snap-type: x mandatory;
+}
+.wa-snap > * {
+  scroll-snap-align: start;
 }
